@@ -8,8 +8,8 @@ A small backend project exploring how an API looks once you stop treating monito
 
 ## Features
 
-- **Authentication** — register, login, and `/me` endpoints secured with JWT
-- **Database** — relational schema created and managed directly from Python
+- **Authentication** — register, login, and `/me` endpoints secured with JWT (`PyJWT`), passwords hashed with `argon2`/`pwdlib`
+- **Database** — relational schema defined with `SQLModel`/`SQLAlchemy` and created directly from Python
 - **Metrics** — Prometheus instrumentation covering:
   - Request counts and latency
   - Active session tracking via Prometheus Gauges
@@ -19,12 +19,14 @@ A small backend project exploring how an API looks once you stop treating monito
 
 ## Tech Stack
 
-Python · FastAPI · JWT · Prometheus · Grafana · Postman (for endpoint testing)
+Python · FastAPI · SQLModel/SQLAlchemy · PyJWT · Prometheus · Grafana · Postman (for endpoint testing)
 
 ## How to Run
 
-1. Clone the repo and install dependencies:
+1. Clone the repo and set up a virtual environment:
 ```bash
+   python -m venv .venv
+   .venv\Scripts\activate      # Windows
    pip install -r requirements.txt
 ```
 2. Start the API:
@@ -32,7 +34,7 @@ Python · FastAPI · JWT · Prometheus · Grafana · Postman (for endpoint testi
    uvicorn main:app --reload
 ```
 3. Prometheus scrapes metrics from the API's `/metrics` endpoint; point a local Prometheus instance at it and connect Grafana to visualize.
-4. Test endpoints (`/register`, `/login`, `/me`) with the included Postman collection, or any HTTP client.
+4. Test endpoints (`/register`, `/login`, `/me`) with `test_main.http` (included) or Postman.
 
 ## What This Project Demonstrates
 
